@@ -99,8 +99,8 @@ const products=[{
 const S={view:"list",p:null,size:null,qty:1,get:"Самовывоз",pay:"При получении",f:{}};
 const app=document.getElementById("app"),bar=document.getElementById("bar"),barIn=document.getElementById("barIn");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const st=p=>p.stock?"В наличии":"Под заказ";
-const when=p=>p.stock?"Можно забрать сразу":"Под заказ, срок уточняем";
+const st=p=>p.stock?"В наличии":"Sold out · предзаказ";
+const when=p=>p.stock?"Можно забрать сразу":"Sold out — доступен предзаказ, оставляйте заявку";
 const money=p=>p?p.toLocaleString("ru-RU")+" ₫":"Скоро";
 const setBar=h=>{bar.hidden=!h;barIn.innerHTML=h||""};
 const keep=()=>{["name","contact","address","comment"].forEach(k=>{const el=document.getElementById(k);if(el)S.f[k]=el.value})};
@@ -119,17 +119,17 @@ function render(top=true){
   <div class="gal"><div class="rail" id="rail">${p.gallery.map((s,i)=>`<img src="${s}" alt="${esc(p.name)}, фото ${i+1}">`).join("")}</div>
   <div class="dots">${p.gallery.map((s,i)=>`<button data-dot="${i}" class="${i?"":"on"}" aria-label="Фото ${i+1}"><span></span></button>`).join("")}</div></div>
   <div><h2>${esc(p.name)}</h2><p class="mute" style="margin:8px 0 0">${esc(p.sub)} · <span class="price" style="font-size:16px;color:var(--ink)">${money(p.price)}</span></p>
-  <p class="desc">${esc(p.desc)}</p>
+  ${p.stock?"":`<p style="margin:14px 0 0;padding:12px 14px;border:1px solid var(--acc);border-radius:14px;color:var(--ink)"><b style="color:var(--acc)">Sold out.</b> Доступен предзаказ — оставляйте заявку, мы напишем, когда будет готово.</p>`}<p class="desc">${esc(p.desc)}</p>
   <div class="label">Размер <span class="mute" style="font-weight:400">${S.size?"выбран "+S.size:""}</span></div>
   <div class="chips">${p.sizes.map(s=>`<button class="chip ${S.size===s?"on":""}" data-size="${s}">${s}</button>`).join("")}</div><div class="err" id="e1"></div>
   <details><summary>Таблица размеров, см</summary><table><tr><th></th>${p.sizes.map(s=>`<th>${s}</th>`).join("")}</tr>${Object.entries(p.chart).map(([k,v])=>`<tr><td>${esc(k)}</td>${v.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></details>
   <div class="label">Количество</div><div class="qty"><button class="chip" data-q="-1" aria-label="Меньше">−</button><span>${S.qty}</span><button class="chip" data-q="1" aria-label="Больше">+</button></div>
   <img src="${p.detail}" alt="Пуля на груди крупно" style="width:100%;border-radius:18px;margin-top:20px;display:block"><div class="specs"><div class="spec"><span class="mute">Наличие</span><span>${when(p)}</span></div>${p.specs.map(s=>`<div class="spec"><span class="mute">${esc(s[0])}</span><span>${esc(s[1])}</span></div>`).join("")}</div></div></div></div>`;
-  setBar(`${p.price?`<span class="price">${money(p.price*S.qty)}</span>`:""}<button class="cta" data-go="form">${p.stock?"Заказать":"Заказать пошив"}</button>`);
+  setBar(`${p.price?`<span class="price">${money(p.price*S.qty)}</span>`:""}<button class="cta" data-go="form">${p.stock?"Заказать":"Оставить заявку"}</button>`);
   const rail=document.getElementById("rail");
   rail.addEventListener("scroll",()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth);document.querySelectorAll("[data-dot]").forEach((d,j)=>d.classList.toggle("on",i===j))},{passive:true});
  } else if(S.view==="form"){
-  app.innerHTML=`<div class="view form"><button class="back" data-go="item">← Назад</button><h2>${p.stock?"Заказ":"Заказ под пошив"}</h2>
+  app.innerHTML=`<div class="view form"><button class="back" data-go="item">← Назад</button><h2>${p.stock?"Заказ":"Заявка на предзаказ"}</h2>
   <p class="mute">${esc(p.name)} · ${S.size} · ${S.qty} шт.</p>
   <div class="label">Имя</div><input id="name" autocomplete="name" placeholder="Анна"><div class="err" id="e2"></div>
   <div class="label">Телеграм или телефон</div><input id="contact" placeholder="@anna"><div class="err" id="e3"></div>
