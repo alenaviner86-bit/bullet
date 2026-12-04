@@ -90,11 +90,25 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;color:v
 {
 const API="https://script.google.com/macros/s/AKfycbyqqptRLScEJrUY0gwKHQD-bIkp5jHkHbdDNV1ZJknbB70nfQK5HhsWV7JoTVSKfuGd/exec";
 const products=[{
- id:"durdom",name:"Муйне элитный дурдом",sub:"Чёрная футболка",price:600000,stock:false,
- desc:"Не просто футболка, а вещь, которая остаётся с тобой после отпуска. Плотный хлопок 250 г/м²: держит форму, не просвечивает и приятно ложится на тело. Свободный крой, надпись на спине и летящая пуля на груди. Шьём на своём производстве во Вьетнаме.",
- photos:["img/back.jpg","img/front.jpg"],gallery:["img/collage.jpg","img/back.jpg","img/front.jpg","img/look_back.jpg","img/hanger.jpg"],look:"img/collage.jpg",detail:"img/detail.jpg",sizes:["S","M","L","XL","XXL"],
- specs:[["Ткань","100% хлопок, 250 г/м², плотный"],["Принт","Надпись на спине, пуля на груди"],["Посадка","Унисекс, свободная"],["Производство","Своё, во Вьетнаме"],["Уход","30°, наизнанку, без отбеливателя"]],
- chart:{"Ширина":["—","—","—","—","—"],"Длина":["—","—","—","—","—"]}
+ id:"durdom",name:"Муйне элитный дурдом",sub:"Футболка оверсайз",price:600000,stock:false,
+ desc:"Плотный хлопок 250 г/м²: держит форму, не просвечивает. Надпись на спине, летящая пуля на груди. Свободный крой — XL свободно садится на S. Шьём на своём производстве во Вьетнаме, тираж ограничен.",
+ photos:["img/back.jpg","img/front.jpg"],colors:[{id:"black",n:"Чёрный",hex:"#1c1c1c",sizes:["Oversize S–M","Oversize L–XL"],gallery:["img/collage.jpg","img/back.jpg","img/front.jpg","img/look_back.jpg","img/hanger.jpg"]},{id:"pink",n:"Розовый",hex:"#e8bec4",sizes:["Oversize S–M","Oversize L–XL"],gallery:["img/t_durdom_pink_back.jpg","img/t_durdom_pink_front.jpg"]},{id:"sage",n:"Шалфей",hex:"#b2c4aa",sizes:["Oversize S–M"],gallery:["img/t_durdom_sage_back.jpg","img/t_durdom_sage_front.jpg"]},{id:"grey",n:"Серый",hex:"#c4c4c0",sizes:["Oversize S–M"],gallery:["img/t_durdom_grey_back.jpg","img/t_durdom_grey_front.jpg"]}],look:"img/collage.jpg",detail:"img/detail.jpg",
+ specs:[["Ткань","100% хлопок, 250 г/м², плотный"],["Посадка","Оверсайз, унисекс"],["Размеры","Oversize S–M (XL) свободно сядет на S; Oversize L–XL (XXL)"],["Цвета","Шалфей и серый — только Oversize S–M"],["Готовность","Примерно 20–21 декабря"],["Уход","30°, наизнанку, без отбеливателя"]]
+},{
+ id:"zhivem",name:"Живём на стыке и пох",sub:"Футболка оверсайз",price:600000,stock:false,
+ desc:"Плотный хлопок 250 г/м²: держит форму, не просвечивает. Надпись на спине, пуля на груди. Свободный крой — XL свободно садится на S. Шьём на своём производстве во Вьетнаме, тираж ограничен.",
+ photos:["img/t_zhivem_black_back.jpg","img/t_zhivem_black_front.jpg"],colors:[{id:"black",n:"Чёрный",hex:"#1c1c1c",sizes:["Oversize S–M","Oversize L–XL"],gallery:["img/t_zhivem_black_back.jpg","img/t_zhivem_black_front.jpg"]},{id:"pink",n:"Розовый",hex:"#e8bec4",sizes:["Oversize S–M","Oversize L–XL"],gallery:["img/t_zhivem_pink_back.jpg","img/t_zhivem_pink_front.jpg"]},{id:"sage",n:"Шалфей",hex:"#b2c4aa",sizes:["Oversize S–M"],gallery:["img/t_zhivem_sage_back.jpg","img/t_zhivem_sage_front.jpg"]},{id:"grey",n:"Серый",hex:"#c4c4c0",sizes:["Oversize S–M"],gallery:["img/t_zhivem_grey_back.jpg","img/t_zhivem_grey_front.jpg"]}],
+ specs:[["Ткань","100% хлопок, 250 г/м², плотный"],["Посадка","Оверсайз, унисекс"],["Размеры","Oversize S–M (XL) свободно сядет на S; Oversize L–XL (XXL)"],["Цвета","Шалфей и серый — только Oversize S–M"],["Готовность","Примерно 20–21 декабря"],["Уход","30°, наизнанку, без отбеливателя"]]
+},{
+ id:"poteryal",name:"Потерял осторожность",sub:"Футболка оверсайз",price:600000,stock:false,
+ desc:"Плотный хлопок 250 г/м²: держит форму, не просвечивает. Широкая надпись-полоса на спине, пуля на груди. Свободный крой — XL свободно садится на S. Шьём на своём производстве во Вьетнаме, тираж ограничен.",
+ photos:["img/t_poteryal_black_back.jpg","img/t_poteryal_black_front.jpg"],colors:[{id:"black",n:"Чёрный",hex:"#1c1c1c",sizes:["Oversize S–M","Oversize L–XL"],gallery:["img/t_poteryal_black_back.jpg","img/t_poteryal_black_front.jpg"]},{id:"pink",n:"Розовый",hex:"#e8bec4",sizes:["Oversize S–M","Oversize L–XL"],gallery:["img/t_poteryal_pink_back.jpg","img/t_poteryal_pink_front.jpg"]},{id:"sage",n:"Шалфей",hex:"#b2c4aa",sizes:["Oversize S–M"],gallery:["img/t_poteryal_sage_back.jpg","img/t_poteryal_sage_front.jpg"]},{id:"grey",n:"Серый",hex:"#c4c4c0",sizes:["Oversize S–M"],gallery:["img/t_poteryal_grey_back.jpg","img/t_poteryal_grey_front.jpg"]}],
+ specs:[["Ткань","100% хлопок, 250 г/м², плотный"],["Посадка","Оверсайз, унисекс"],["Размеры","Oversize S–M (XL) свободно сядет на S; Oversize L–XL (XXL)"],["Цвета","Шалфей и серый — только Oversize S–M"],["Готовность","Примерно 20–21 декабря"],["Уход","30°, наизнанку, без отбеливателя"]]
+},{
+ id:"blyad",name:"Блядство — это весело",sub:"Футболка оверсайз",price:600000,stock:false,
+ desc:"Плотный хлопок 250 г/м²: держит форму, не просвечивает. Надпись на спине, пуля на груди. Свободный крой — XL свободно садится на S. Шьём на своём производстве во Вьетнаме, тираж ограничен.",
+ photos:["img/t_blyad_black_back.jpg","img/t_blyad_black_front.jpg"],colors:[{id:"black",n:"Чёрный",hex:"#1c1c1c",sizes:["Oversize S–M","Oversize L–XL"],gallery:["img/t_blyad_black_back.jpg","img/t_blyad_black_front.jpg"]},{id:"pink",n:"Розовый",hex:"#e8bec4",sizes:["Oversize S–M","Oversize L–XL"],gallery:["img/t_blyad_pink_back.jpg","img/t_blyad_pink_front.jpg"]},{id:"sage",n:"Шалфей",hex:"#b2c4aa",sizes:["Oversize S–M"],gallery:["img/t_blyad_sage_back.jpg","img/t_blyad_sage_front.jpg"]},{id:"grey",n:"Серый",hex:"#c4c4c0",sizes:["Oversize S–M"],gallery:["img/t_blyad_grey_back.jpg","img/t_blyad_grey_front.jpg"]}],
+ specs:[["Ткань","100% хлопок, 250 г/м², плотный"],["Посадка","Оверсайз, унисекс"],["Размеры","Oversize S–M (XL) свободно сядет на S; Oversize L–XL (XXL)"],["Цвета","Шалфей и серый — только Oversize S–M"],["Готовность","Примерно 20–21 декабря"],["Уход","30°, наизнанку, без отбеливателя"]]
 },{
  id:"sw1",name:"Купальник Keyhole",sub:"Слитный купальник",price:900000,stock:false,
  desc:"Слитный купальник с длинным рукавом и открытой спиной с вырезом-каплей. Длинный рукав защищает от солнца на кайте и пляже. Шьём на своём производстве во Вьетнаме по вашим меркам.",
@@ -111,9 +125,11 @@ const products=[{
  photos:["img/sw3_back.jpg","img/sw3_front.jpg"],gallery:["img/sw3_look.jpg","img/sw3_back.jpg","img/sw3_front.jpg","img/sw3_hanger.jpg"],detail:"img/sw3_hanger.jpg",look:"img/sw3_hanger.jpg",lookT:"Cut Out",lookS:"Перед и спина",lookFit:"contain",sizes:["По меркам"],
  specs:[["Модель","V-вырез, сборка на шнурке, вырезы"],["Пуля","Сзади на трусиках"],["Размер","Шьём по вашим меркам"],["Производство","Своё, во Вьетнаме"]]
 }];
-const S={view:"list",p:null,size:null,qty:1,get:"Самовывоз",pay:"При получении",f:{}};
+const S={view:"list",p:null,color:null,size:null,qty:1,get:"Самовывоз",pay:"При получении",f:{}};
 const app=document.getElementById("app"),bar=document.getElementById("bar"),barIn=document.getElementById("barIn");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const C=p=>p&&p.colors?(p.colors.find(c=>c.id===S.color)||p.colors[0]):null;
+const gal=p=>C(p)?C(p).gallery:p.gallery;const szs=p=>C(p)?C(p).sizes:p.sizes;
 const st=p=>p.stock?"В наличии":"Sold out · предзаказ";
 const when=p=>p.stock?"Можно забрать сразу":"Sold out — доступен предзаказ, оставляйте заявку";
 const money=p=>p?p.toLocaleString("ru-RU")+" ₫":"Скоро";
@@ -127,25 +143,25 @@ function render(top=true){
   app.innerHTML=`<div class="view"><section class="hero"><h1>Bullet<br>Mui Ne</h1><img class="fly" src="img/bullet.svg" alt=""><p class="slogan">Бьёт точно в стиль.</p><p>Шьём на своём производстве во Вьетнаме. Что-то ждёт вас в наличии, что-то шьём под заказ — с нашим принтом или с вашим.</p></section>
   <div class="sec"><h2>Дроп №1</h2><span class="mute">${products.length} модели</span></div>
   <div class="grid">${products.map(x=>`<button class="card" data-id="${x.id}"><div class="ph"><div class="f3"><img src="${x.photos[0]}" alt="${esc(x.name)}, спина"><img class="fb" src="${x.photos[1]}" alt="${esc(x.name)}, перед"></div><span class="tag">${st(x)}</span></div><div class="meta"><div><b>${esc(x.name)}</b><span class="mute">${esc(x.sub)}</span></div><span class="price">${money(x.price)}</span></div></button>${x.look?`<button class="card lk" data-id="${x.id}"><div class="ph"><img src="${x.look}" alt="${esc(x.name)}, ещё фото" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${x.lookFit||"cover"};background:#efe9e2"></div><div class="meta"><div><b>${esc(x.lookT||"Как сидит")}</b><span class="mute">${esc(x.lookS||"Оверсайз на ней и на нём")}</span></div><span class="mute">Смотреть →</span></div></button>`:""}`).join("")}
-  <div class="soon"><b>Скоро в Bullet:</b> пастельная капсула, «Потерял осторожность», «Живём на стыке», кайт-платье Kite Girl.</div></div></div>`;
+  <div class="soon"><b>Скоро в Bullet:</b> кайт-платье Kite Girl и новые цвета купальников.</div></div></div>`;
   setBar("");
  } else if(S.view==="item"){
   app.innerHTML=`<div class="view"><button class="back" data-go="list">← Все вещи</button><div class="item">
-  <div class="gal"><div class="rail" id="rail">${p.gallery.map((s,i)=>`<img src="${s}" alt="${esc(p.name)}, фото ${i+1}">`).join("")}</div>
-  <div class="dots">${p.gallery.map((s,i)=>`<button data-dot="${i}" class="${i?"":"on"}" aria-label="Фото ${i+1}"><span></span></button>`).join("")}</div></div>
+  <div class="gal"><div class="rail" id="rail">${gal(p).map((s,i)=>`<img src="${s}" alt="${esc(p.name)}, фото ${i+1}">`).join("")}</div>
+  <div class="dots">${gal(p).map((s,i)=>`<button data-dot="${i}" class="${i?"":"on"}" aria-label="Фото ${i+1}"><span></span></button>`).join("")}</div></div>
   <div><h2>${esc(p.name)}</h2><p class="mute" style="margin:8px 0 0">${esc(p.sub)} · <span class="price" style="font-size:16px;color:var(--ink)">${money(p.price)}</span></p>
   ${p.stock?"":`<p style="margin:14px 0 0;padding:12px 14px;border:1px solid var(--acc);border-radius:14px;color:var(--ink)"><b style="color:var(--acc)">Sold out.</b> Доступен предзаказ — оставляйте заявку, мы напишем, когда будет готово.</p>`}<p class="desc">${esc(p.desc)}</p>
-  <div class="label">Размер <span class="mute" style="font-weight:400">${S.size?"выбран "+S.size:""}</span></div>
-  <div class="chips">${p.sizes.map(s=>`<button class="chip ${S.size===s?"on":""}" data-size="${s}">${s}</button>`).join("")}</div><div class="err" id="e1"></div>
+  ${p.colors?`<div class="label">Цвет <span class="mute" style="font-weight:400">${esc(C(p).n)}</span></div><div class="chips">${p.colors.map(c=>`<button class="chip ${C(p).id===c.id?"on":""}" data-color="${c.id}" aria-label="${esc(c.n)}"><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${c.hex};border:1px solid #555;vertical-align:-4px;margin-right:8px"></span>${esc(c.n)}</button>`).join("")}</div>`:""}<div class="label">Размер <span class="mute" style="font-weight:400">${S.size?"выбран "+S.size:""}</span></div>
+  <div class="chips">${szs(p).map(s=>`<button class="chip ${S.size===s?"on":""}" data-size="${s}">${s}</button>`).join("")}</div><div class="err" id="e1"></div>
   ${p.chart?`<details><summary>Таблица размеров, см</summary><table><tr><th></th>${p.sizes.map(s=>`<th>${s}</th>`).join("")}</tr>${Object.entries(p.chart).map(([k,v])=>`<tr><td>${esc(k)}</td>${v.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></details>`:""}
   <div class="label">Количество</div><div class="qty"><button class="chip" data-q="-1" aria-label="Меньше">−</button><span>${S.qty}</span><button class="chip" data-q="1" aria-label="Больше">+</button></div>
-  <img src="${p.detail}" alt="${esc(p.name)}, детали" style="width:100%;border-radius:18px;margin-top:20px;display:block"><div class="specs"><div class="spec"><span class="mute">Наличие</span><span>${when(p)}</span></div>${p.specs.map(s=>`<div class="spec"><span class="mute">${esc(s[0])}</span><span>${esc(s[1])}</span></div>`).join("")}</div></div></div></div>`;
+  ${p.detail?`<img src="${p.detail}" alt="${esc(p.name)}, детали" style="width:100%;border-radius:18px;margin-top:20px;display:block">`:""}<div class="specs"><div class="spec"><span class="mute">Наличие</span><span>${when(p)}</span></div>${p.specs.map(s=>`<div class="spec"><span class="mute">${esc(s[0])}</span><span>${esc(s[1])}</span></div>`).join("")}</div></div></div></div>`;
   setBar(`${p.price?`<span class="price">${money(p.price*S.qty)}</span>`:""}<button class="cta" data-go="form">${p.stock?"Заказать":"Оставить заявку"}</button>`);
   const rail=document.getElementById("rail");
   rail.addEventListener("scroll",()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth);document.querySelectorAll("[data-dot]").forEach((d,j)=>d.classList.toggle("on",i===j))},{passive:true});
  } else if(S.view==="form"){
   app.innerHTML=`<div class="view form"><button class="back" data-go="item">← Назад</button><h2>${p.stock?"Заказ":"Заявка на предзаказ"}</h2>
-  <p class="mute">${esc(p.name)} · ${S.size} · ${S.qty} шт.</p>
+  <p class="mute">${esc(p.name)}${C(p)?" · "+esc(C(p).n):""} · ${S.size} · ${S.qty} шт.</p>
   <div class="label">Имя</div><input id="name" autocomplete="name" placeholder="Анна"><div class="err" id="e2"></div>
   <div class="label">Телеграм или телефон</div><input id="contact" placeholder="@anna"><div class="err" id="e3"></div>
   <div class="label">Получение</div><div class="chips">${["Самовывоз","Доставка"].map(o=>`<button class="chip ${S.get===o?"on":""}" data-get="${o}">${o}</button>`).join("")}</div>
@@ -166,8 +182,9 @@ const val=id=>{const el=document.getElementById(id);return el?el.value.trim():""
 const err=(id,m)=>{const el=document.getElementById(id);if(el)el.textContent=m};
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
- if(d.id){S.p=products.find(x=>x.id===d.id);S.view="item";S.size=null;S.qty=1;render();return}
+ if(d.id){S.p=products.find(x=>x.id===d.id);S.view="item";S.color=null;S.size=null;S.qty=1;render();return}
  if(d.dot){const r=document.getElementById("rail");r.scrollTo({left:r.clientWidth*+d.dot,behavior:"smooth"});return}
+ if(d.color){S.color=d.color;if(!szs(S.p).includes(S.size))S.size=null;render(false);return}
  if(d.size){S.size=d.size;render(false);return}
  if(d.q){S.qty=Math.max(1,Math.min(20,S.qty+ +d.q));render(false);return}
  if(d.get){keep();S.get=d.get;render(false);return}
@@ -182,8 +199,8 @@ document.addEventListener("click",e=>{
   if(S.get==="Доставка"&&!a){err("e4","Укажите адрес");ok=false}
   if(!ok)return;
   const p=S.p;
-  S.text=`Заказ Bullet (${st(p).toLowerCase()})\n${p.name}, ${p.sub.toLowerCase()}\nРазмер: ${S.size}, ${S.qty} шт.${p.price?`\nСумма: ${money(p.price*S.qty)}`:""}\nИмя: ${n}\nКонтакт: ${c}\nПолучение: ${S.get}${S.get==="Доставка"?`, ${a}`:""}\nОплата: ${S.pay}${val("comment")?`\nКомментарий: ${val("comment")}`:""}`;
-  S.data={item:p.name+", "+p.sub.toLowerCase(),size:S.size,qty:S.qty,sum:p.price?money(p.price*S.qty):"",name:n,contact:c,get:S.get,address:S.get==="Доставка"?a:"",pay:S.pay,comment:val("comment")};
+  S.text=`Заказ Bullet (${st(p).toLowerCase()})\n${p.name}, ${p.sub.toLowerCase()}${C(p)?`\nЦвет: ${C(p).n}`:""}\nРазмер: ${S.size}, ${S.qty} шт.${p.price?`\nСумма: ${money(p.price*S.qty)}`:""}\nИмя: ${n}\nКонтакт: ${c}\nПолучение: ${S.get}${S.get==="Доставка"?`, ${a}`:""}\nОплата: ${S.pay}${val("comment")?`\nКомментарий: ${val("comment")}`:""}`;
+  S.data={item:p.name+", "+p.sub.toLowerCase()+(C(p)?", "+C(p).n.toLowerCase():""),size:S.size,qty:S.qty,sum:p.price?money(p.price*S.qty):"",name:n,contact:c,get:S.get,address:S.get==="Доставка"?a:"",pay:S.pay,comment:val("comment")};
   keep();S.view="done";render();return}
  if("submit" in d){if(S.busy)return;S.busy=true;b.textContent="Отправляем…";
   const fail=()=>{S.busy=false;b.textContent="Отправить заказ";const c=document.getElementById("cp");if(c)c.textContent="Не получилось отправить. Проверьте интернет и попробуйте ещё раз."};
