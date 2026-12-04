@@ -98,17 +98,17 @@ const products=[{
 },{
  id:"sw1",name:"Купальник Keyhole",sub:"Слитный купальник",price:900000,stock:false,
  desc:"Слитный купальник с длинным рукавом и открытой спиной с вырезом-каплей. Длинный рукав защищает от солнца на кайте и пляже. Шьём на своём производстве во Вьетнаме по вашим меркам.",
- photos:["img/sw1_back.jpg","img/sw1_front.jpg"],gallery:["img/sw1_look.jpg","img/sw1_back.jpg","img/sw1_front.jpg","img/sw1_hanger.jpg"],detail:"img/sw1_hanger.jpg",sizes:["По меркам"],
+ photos:["img/sw1_back.jpg","img/sw1_front.jpg"],gallery:["img/sw1_look.jpg","img/sw1_back.jpg","img/sw1_front.jpg","img/sw1_hanger.jpg"],detail:"img/sw1_hanger.jpg",look:"img/sw1_hanger.jpg",lookT:"На вешалке",lookS:"Перед и спина",lookFit:"contain",sizes:["По меркам"],
  specs:[["Модель","Длинный рукав, вырез-капля на спине"],["Пуля","Сзади на трусиках"],["Размер","Шьём по вашим меркам"],["Производство","Своё, во Вьетнаме"]]
 },{
  id:"sw2",name:"Купальник Open Back",sub:"Слитный купальник",price:900000,stock:false,
  desc:"Слитный купальник с длинным рукавом, полностью открытой спиной и завязками по бокам. Длинный рукав защищает от солнца на кайте и пляже. Шьём на своём производстве во Вьетнаме по вашим меркам.",
- photos:["img/sw2_back.jpg","img/sw2_front.jpg"],gallery:["img/sw2_look.jpg","img/sw2_back.jpg","img/sw2_front.jpg","img/sw2_hanger.jpg"],detail:"img/sw2_hanger.jpg",sizes:["По меркам"],
+ photos:["img/sw2_back.jpg","img/sw2_front.jpg"],gallery:["img/sw2_look.jpg","img/sw2_back.jpg","img/sw2_front.jpg","img/sw2_hanger.jpg"],detail:"img/sw2_hanger.jpg",look:"img/sw2_hanger.jpg",lookT:"На вешалке",lookS:"Перед и спина",lookFit:"contain",sizes:["По меркам"],
  specs:[["Модель","Длинный рукав, глубокий U-вырез, завязки"],["Пуля","Сзади на трусиках"],["Размер","Шьём по вашим меркам"],["Производство","Своё, во Вьетнаме"]]
 },{
  id:"sw3",name:"Купальник Cut Out",sub:"Слитный купальник",price:900000,stock:false,
  desc:"Слитный купальник с длинным рукавом, V-вырезом и сборкой на шнурке, вырезы спереди и на спине. Длинный рукав защищает от солнца на кайте и пляже. Шьём на своём производстве во Вьетнаме по вашим меркам.",
- photos:["img/sw3_back.jpg","img/sw3_front.jpg"],gallery:["img/sw3_look.jpg","img/sw3_back.jpg","img/sw3_front.jpg","img/sw3_hanger.jpg"],detail:"img/sw3_hanger.jpg",sizes:["По меркам"],
+ photos:["img/sw3_back.jpg","img/sw3_front.jpg"],gallery:["img/sw3_look.jpg","img/sw3_back.jpg","img/sw3_front.jpg","img/sw3_hanger.jpg"],detail:"img/sw3_hanger.jpg",look:"img/sw3_hanger.jpg",lookT:"На вешалке",lookS:"Перед и спина",lookFit:"contain",sizes:["По меркам"],
  specs:[["Модель","V-вырез, сборка на шнурке, вырезы"],["Пуля","Сзади на трусиках"],["Размер","Шьём по вашим меркам"],["Производство","Своё, во Вьетнаме"]]
 }];
 const S={view:"list",p:null,size:null,qty:1,get:"Самовывоз",pay:"При получении",f:{}};
@@ -126,7 +126,7 @@ function render(top=true){
  if(S.view==="list"){
   app.innerHTML=`<div class="view"><section class="hero"><h1>Bullet<br>Mui Ne</h1><img class="fly" src="img/bullet.svg" alt=""><p class="slogan">Бьёт точно в стиль.</p><p>Шьём на своём производстве во Вьетнаме. Что-то ждёт вас в наличии, что-то шьём под заказ — с нашим принтом или с вашим.</p></section>
   <div class="sec"><h2>Дроп №1</h2><span class="mute">${products.length} модели</span></div>
-  <div class="grid">${products.map(x=>`<button class="card" data-id="${x.id}"><div class="ph"><div class="f3"><img src="${x.photos[0]}" alt="${esc(x.name)}, спина"><img class="fb" src="${x.photos[1]}" alt="${esc(x.name)}, перед"></div><span class="tag">${st(x)}</span></div><div class="meta"><div><b>${esc(x.name)}</b><span class="mute">${esc(x.sub)}</span></div><span class="price">${money(x.price)}</span></div></button>${x.look?`<button class="card lk" data-id="${x.id}"><div class="ph"><img src="${x.look}" alt="${esc(x.name)} на людях, пляж Муйне" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div><div class="meta"><div><b>Как сидит</b><span class="mute">Оверсайз на ней и на нём</span></div><span class="mute">Смотреть →</span></div></button>`:""}`).join("")}
+  <div class="grid">${products.map(x=>`<button class="card" data-id="${x.id}"><div class="ph"><div class="f3"><img src="${x.photos[0]}" alt="${esc(x.name)}, спина"><img class="fb" src="${x.photos[1]}" alt="${esc(x.name)}, перед"></div><span class="tag">${st(x)}</span></div><div class="meta"><div><b>${esc(x.name)}</b><span class="mute">${esc(x.sub)}</span></div><span class="price">${money(x.price)}</span></div></button>${x.look?`<button class="card lk" data-id="${x.id}"><div class="ph"><img src="${x.look}" alt="${esc(x.name)}, ещё фото" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${x.lookFit||"cover"};background:#efe9e2"></div><div class="meta"><div><b>${esc(x.lookT||"Как сидит")}</b><span class="mute">${esc(x.lookS||"Оверсайз на ней и на нём")}</span></div><span class="mute">Смотреть →</span></div></button>`:""}`).join("")}
   <div class="soon"><b>Скоро в Bullet:</b> пастельная капсула, «Потерял осторожность», «Живём на стыке», кайт-платье Kite Girl.</div></div></div>`;
   setBar("");
  } else if(S.view==="item"){
