@@ -55,7 +55,7 @@ h2{font:800 clamp(26px,5vw,40px)/1.05 Unbounded,sans-serif;margin:0;text-wrap:ba
 .spec{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .label{font-weight:600;margin:20px 0 10px;display:flex;justify-content:space-between}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-width:56px;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:14px;font-weight:600;cursor:pointer;padding:0 16px}
+.chip{min-width:56px;min-height:48px;line-height:1.2;padding-top:6px;padding-bottom:6px;border:1px solid var(--line);background:var(--card);border-radius:14px;font-weight:600;cursor:pointer;padding:0 16px}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .qty{display:flex;align-items:center;gap:16px}
 .qty span{font:800 22px Unbounded,sans-serif;min-width:24px;text-align:center}
@@ -130,6 +130,8 @@ const app=document.getElementById("app"),bar=document.getElementById("bar"),barI
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const C=p=>p&&p.colors?(p.colors.find(c=>c.id===S.color)||p.colors[0]):null;
 const gal=p=>C(p)?C(p).gallery:p.gallery;const szs=p=>C(p)?C(p).sizes:p.sizes;
+let STOCK={};const skey=(p,sz)=>C(p)?p.id+"|"+C(p).id+"|"+sz:null;const left=(p,sz)=>{const k=skey(p,sz);return k&&k in STOCK?STOCK[k]:null};
+try{fetch(API+"?stock=1").then(r=>r.json()).then(j=>{STOCK=j||{};if(S.view==="item")render(false)}).catch(()=>{})}catch(e){}
 const st=p=>p.stock?"В наличии":"Sold out · предзаказ";
 const when=p=>p.stock?"Можно забрать сразу":"Sold out — доступен предзаказ, оставляйте заявку";
 const money=p=>p?p.toLocaleString("ru-RU")+" ₫":"Скоро";
@@ -152,7 +154,7 @@ function render(top=true){
   <div><h2>${esc(p.name)}</h2><p class="mute" style="margin:8px 0 0">${esc(p.sub)} · <span class="price" style="font-size:16px;color:var(--ink)">${money(p.price)}</span></p>
   ${p.stock?"":`<p style="margin:14px 0 0;padding:12px 14px;border:1px solid var(--acc);border-radius:14px;color:var(--ink)"><b style="color:var(--acc)">Sold out.</b> Доступен предзаказ — оставляйте заявку, мы напишем, когда будет готово.</p>`}<p class="desc">${esc(p.desc)}</p>
   ${p.colors?`<div class="label">Цвет <span class="mute" style="font-weight:400">${esc(C(p).n)}</span></div><div class="chips">${p.colors.map(c=>`<button class="chip ${C(p).id===c.id?"on":""}" data-color="${c.id}" aria-label="${esc(c.n)}"><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${c.hex};border:1px solid #555;vertical-align:-4px;margin-right:8px"></span>${esc(c.n)}</button>`).join("")}</div>`:""}<div class="label">Размер <span class="mute" style="font-weight:400">${S.size?"выбран "+S.size:""}</span></div>
-  <div class="chips">${szs(p).map(s=>`<button class="chip ${S.size===s?"on":""}" data-size="${s}">${s}</button>`).join("")}</div><div class="err" id="e1"></div>
+  <div class="chips">${szs(p).map(s=>{const l=left(p,s);return `<button class="chip ${S.size===s?"on":""}" data-size="${s}">${s}${l===null?"":`<small style="display:block;font-weight:400;font-size:12px;opacity:.75">${l>0?"осталось "+l:"предзаказ"}</small>`}</button>`}).join("")}</div><div class="err" id="e1"></div>${S.size&&left(p,S.size)!==null?`<p class="mute" style="margin:8px 0 0">${left(p,S.size)>0?`К 21 декабря будет <b style="color:var(--ink)">${left(p,S.size)} шт.</b> этого варианта`:`Этот вариант из партии уже разобрали — оформим предзаказ на следующую`}</p>`:""}
   ${p.chart?`<details><summary>Таблица размеров, см</summary><table><tr><th></th>${p.sizes.map(s=>`<th>${s}</th>`).join("")}</tr>${Object.entries(p.chart).map(([k,v])=>`<tr><td>${esc(k)}</td>${v.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></details>`:""}
   <div class="label">Количество</div><div class="qty"><button class="chip" data-q="-1" aria-label="Меньше">−</button><span>${S.qty}</span><button class="chip" data-q="1" aria-label="Больше">+</button></div>
   ${p.detail?`<img src="${p.detail}" alt="${esc(p.name)}, детали" style="width:100%;border-radius:18px;margin-top:20px;display:block">`:""}<div class="specs"><div class="spec"><span class="mute">Наличие</span><span>${when(p)}</span></div>${p.specs.map(s=>`<div class="spec"><span class="mute">${esc(s[0])}</span><span>${esc(s[1])}</span></div>`).join("")}</div></div></div></div>`;
@@ -200,11 +202,11 @@ document.addEventListener("click",e=>{
   if(!ok)return;
   const p=S.p;
   S.text=`Заказ Bullet (${st(p).toLowerCase()})\n${p.name}, ${p.sub.toLowerCase()}${C(p)?`\nЦвет: ${C(p).n}`:""}\nРазмер: ${S.size}, ${S.qty} шт.${p.price?`\nСумма: ${money(p.price*S.qty)}`:""}\nИмя: ${n}\nКонтакт: ${c}\nПолучение: ${S.get}${S.get==="Доставка"?`, ${a}`:""}\nОплата: ${S.pay}${val("comment")?`\nКомментарий: ${val("comment")}`:""}`;
-  S.data={item:p.name+", "+p.sub.toLowerCase()+(C(p)?", "+C(p).n.toLowerCase():""),size:S.size,qty:S.qty,sum:p.price?money(p.price*S.qty):"",name:n,contact:c,get:S.get,address:S.get==="Доставка"?a:"",pay:S.pay,comment:val("comment")};
+  S.data={key:skey(p,S.size)||"",item:p.name+", "+p.sub.toLowerCase()+(C(p)?", "+C(p).n.toLowerCase():""),size:S.size,qty:S.qty,sum:p.price?money(p.price*S.qty):"",name:n,contact:c,get:S.get,address:S.get==="Доставка"?a:"",pay:S.pay,comment:val("comment")};
   keep();S.view="done";render();return}
  if("submit" in d){if(S.busy)return;S.busy=true;b.textContent="Отправляем…";
   const fail=()=>{S.busy=false;b.textContent="Отправить заказ";const c=document.getElementById("cp");if(c)c.textContent="Не получилось отправить. Проверьте интернет и попробуйте ещё раз."};
-  fetch(API+"?json=1&d="+encodeURIComponent(JSON.stringify(S.data))).then(r=>r.json()).then(j=>{if(!j||!j.id)throw 0;S.busy=false;S.id=j.id;S.view="ok";render()}).catch(fail);return}
+  fetch(API+"?json=1&d="+encodeURIComponent(JSON.stringify(S.data))).then(r=>r.json()).then(j=>{if(!j||!j.id)throw 0;S.busy=false;S.id=j.id;const k=S.data.key;if(k&&k in STOCK)STOCK[k]=Math.max(0,STOCK[k]-(+S.data.qty||1));S.view="ok";render()}).catch(fail);return}
  if("copy" in d){navigator.clipboard.writeText(S.text).then(()=>{document.getElementById("cp").textContent="Скопировано"}).catch(()=>{document.getElementById("cp").textContent="Выделите текст выше и скопируйте"})}
 });
 try{const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor("#0b0b0b");tg.setBackgroundColor&&tg.setBackgroundColor("#0b0b0b")}}catch(e){}
