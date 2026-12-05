@@ -202,7 +202,8 @@ document.addEventListener("click",e=>{
   if(!ok)return;
   const p=S.p;
   S.text=`Заказ Bullet (${st(p).toLowerCase()})\n${p.name}, ${p.sub.toLowerCase()}${C(p)?`\nЦвет: ${C(p).n}`:""}\nРазмер: ${S.size}, ${S.qty} шт.${p.price?`\nСумма: ${money(p.price*S.qty)}`:""}\nИмя: ${n}\nКонтакт: ${c}\nПолучение: ${S.get}${S.get==="Доставка"?`, ${a}`:""}\nОплата: ${S.pay}${val("comment")?`\nКомментарий: ${val("comment")}`:""}`;
-  S.data={key:skey(p,S.size)||"",item:p.name+", "+p.sub.toLowerCase()+(C(p)?", "+C(p).n.toLowerCase():""),size:S.size,qty:S.qty,sum:p.price?money(p.price*S.qty):"",name:n,contact:c,get:S.get,address:S.get==="Доставка"?a:"",pay:S.pay,comment:val("comment")};
+  let tgu=null;try{tgu=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user}catch(e){}
+  S.data={tgid:tgu&&tgu.id?String(tgu.id):"",key:skey(p,S.size)||"",item:p.name+", "+p.sub.toLowerCase()+(C(p)?", "+C(p).n.toLowerCase():""),size:S.size,qty:S.qty,sum:p.price?money(p.price*S.qty):"",name:n,contact:c,get:S.get,address:S.get==="Доставка"?a:"",pay:S.pay,comment:val("comment")};
   keep();S.view="done";render();return}
  if("submit" in d){if(S.busy)return;S.busy=true;b.textContent="Отправляем…";
   const fail=()=>{S.busy=false;b.textContent="Отправить заказ";const c=document.getElementById("cp");if(c)c.textContent="Не получилось отправить. Проверьте интернет и попробуйте ещё раз."};
