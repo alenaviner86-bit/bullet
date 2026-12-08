@@ -159,7 +159,7 @@ function render(top=true){
   <div class="label">Комментарий</div><textarea id="comment" placeholder="Нужна к 20 декабря"></textarea></div>`;
   restore();setBar(`<button class="cta" data-send>Далее</button>`);
  } else if(S.view==="ok"){
-  app.innerHTML=`<div class="view done"><img src="img/bullet.svg" alt=""><h2>Заказ принят</h2><p class="mute">Номер заказа <b style="color:var(--ink)">${esc(S.id)}</b>. Мы напишем вам в ближайшее время: ${esc(S.data.contact)}.</p><button class="back" data-go="list">← В магазин</button></div>`;
+  app.innerHTML=`<div class="view done"><img src="img/bullet.svg" alt=""><h2>Заказ принят</h2><p class="mute">Номер заказа <b style="color:var(--ink)">${esc(S.id)}</b>. Мы напишем вам в ближайшее время: ${esc(S.data.contact)}.</p>${S.data.tgid?"":`<a class="cta" style="display:block;text-align:center;text-decoration:none;margin:16px 0" href="https://t.me/BulletMuine_bot?start=${encodeURIComponent(S.id)}" target="_blank">Получать ответы в Телеграме</a><p class="mute">Нажмите и затем «Start» в боте — так мы быстрее свяжемся по заказу.</p>`}<button class="back" data-go="list">← В магазин</button></div>`;
   setBar("");
  } else {
   app.innerHTML=`<div class="view done"><img src="img/bullet.svg" alt=""><h2>Проверьте заказ</h2>
