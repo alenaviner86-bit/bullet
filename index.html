@@ -57,6 +57,7 @@ h2{font:800 clamp(26px,5vw,40px)/1.05 Unbounded,sans-serif;margin:0;text-wrap:ba
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-width:56px;min-height:48px;line-height:1.2;padding-top:6px;padding-bottom:6px;border:1px solid var(--line);background:var(--card);border-radius:14px;font-weight:600;cursor:pointer;padding:0 16px}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.alt{margin:14px 0 0;padding:14px;border:1px solid var(--acc);border-radius:16px}.alt p{margin:0 0 10px}.alt .chips{margin-bottom:12px}.alt .chip{text-align:left}.alt .pre{width:100%;min-height:48px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;font:600 15px Inter,sans-serif;cursor:pointer;padding:0 14px}
 .qty{display:flex;align-items:center;gap:16px}
 .qty span{font:800 22px Unbounded,sans-serif;min-width:24px;text-align:center}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -119,6 +120,8 @@ const gal=p=>C(p)?C(p).gallery:p.gallery;const szs=p=>C(p)?C(p).sizes:p.sizes;
 S.cc={};const CC=x=>x.colors?(x.colors.find(c=>c.id===S.cc[x.id])||x.colors[0]):null;const cardPh=x=>{const c=CC(x);if(!c)return x.photos;const g=c.gallery;return g.length>=5?[g[3],g[4]]:[g[0],g[1]||g[0]]};const lookPh=x=>{const c=CC(x);if(!c)return x.look;if(c.gallery.length>=5)return c.gallery[0];return c===x.colors[0]?x.look:c.gallery[0]};
 let STOCK={};const skey=(p,sz)=>C(p)?p.id+"|"+C(p).id+"|"+sz:null;const left=(p,sz)=>{const k=skey(p,sz);return k&&k in STOCK?STOCK[k]:null};
 try{fetch(API+"?stock=1").then(r=>r.json()).then(j=>{STOCK=j||{};if(S.view==="item")render(false)}).catch(()=>{})}catch(e){}
+const isPre=p=>!!(S.size&&left(p,S.size)===0);
+const alts=p=>{if(!p.colors||!C(p))return[];const o=[];p.colors.forEach(c=>{if(c.id===C(p).id)return;c.sizes.forEach(s=>{const l=STOCK[p.id+"|"+c.id+"|"+s];if(l>0)o.push({c,s,l})})});return o.sort((a,b)=>(b.s===S.size)-(a.s===S.size))};
 const st=p=>p.stock?"В наличии":p.pre?"Под заказ · ~2 недели":(p.colors&&p.price===600000?"Предзаказ · к 21 декабря":"Sold out · предзаказ");
 const when=p=>p.stock?"Можно забрать сразу":p.pre?"Шьём под заказ, около 2 недель":(p.colors&&p.price===600000?"Партия будет 21 декабря — остаток по размерам смотрите выше":"Sold out — доступен предзаказ, оставляйте заявку");
 const money=p=>p?p.toLocaleString("ru-RU")+" ₫":"Цена уточняется";
@@ -141,16 +144,16 @@ function render(top=true){
   <div><h2>${esc(p.name)}</h2><p class="mute" style="margin:8px 0 0">${esc(p.sub)} · <span class="price" style="font-size:16px;color:var(--ink)">${money(p.price)}</span></p>
   ${p.stock||p.pre||(p.colors&&p.price===600000)?"":`<p style="margin:14px 0 0;padding:12px 14px;border:1px solid var(--acc);border-radius:14px;color:var(--ink)"><b style="color:var(--acc)">Sold out.</b> Доступен предзаказ — оставляйте заявку, мы напишем, когда будет готово.</p>`}<p class="desc">${esc(p.desc)}</p>
   ${p.colors?`<div class="label">Цвет <span class="mute" style="font-weight:400">${esc(C(p).n)}</span></div><div class="chips">${p.colors.map(c=>`<button class="chip ${C(p).id===c.id?"on":""}" data-color="${c.id}" aria-label="${esc(c.n)}"><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${c.hex};border:1px solid #555;vertical-align:-4px;margin-right:8px"></span>${esc(c.n)}</button>`).join("")}</div>`:""}<div class="label">Размер <span class="mute" style="font-weight:400">${S.size?"выбран "+S.size:""}</span></div>
-  <div class="chips">${szs(p).map(s=>{const l=left(p,s);return `<button class="chip ${S.size===s?"on":""}" data-size="${s}">${s}${l===null?"":`<small style="display:block;font-weight:400;font-size:12px;opacity:.75">${l>0?"осталось "+l:"предзаказ"}</small>`}</button>`}).join("")}</div><div class="err" id="e1"></div>${S.size&&left(p,S.size)!==null?`<p class="mute" style="margin:8px 0 0">${left(p,S.size)>0?`В наличии <b style="color:var(--ink)">${left(p,S.size)} шт.</b> этого варианта`:`Этот вариант разобрали — оформим предзаказ на следующую партию`}</p>`:""}
+  <div class="chips">${szs(p).map(s=>{const l=left(p,s);return `<button class="chip ${S.size===s?"on":""}" data-size="${s}">${s}${l===null?"":`<small style="display:block;font-weight:400;font-size:12px;opacity:.75">${l>0?"осталось "+l:"предзаказ"}</small>`}</button>`}).join("")}</div><div class="err" id="e1"></div>${S.size&&left(p,S.size)>0?`<p class="mute" style="margin:8px 0 0">${left(p,S.size)>0?`В наличии <b style="color:var(--ink)">${left(p,S.size)} шт.</b> этого варианта`:`Этот вариант разобрали`}</p>`:""}${isPre(p)?(()=>{const a=alts(p),v=(C(p)?C(p).n+" ":"")+S.size;return `<div class="alt">${a.length?`<p><b style="color:var(--acc)">${esc(v)} закончился.</b> Эта же футболка есть в наличии, можно забрать сразу:</p><div class="chips">${a.map(x=>`<button class="chip" data-alt="${x.c.id}|${x.s}"><span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:${x.c.hex};border:1px solid #555;vertical-align:-3px;margin-right:8px"></span>${esc(x.c.n)} ${x.s}<small style="display:block;font-weight:400;font-size:12px;opacity:.75">осталось ${x.l}</small></button>`).join("")}</div>`:`<p><b style="color:var(--acc)">${esc(v)} закончился.</b></p>`}<p class="mute">Хотите именно этот вариант? Оформим предзаказ: сошьём в следующей партии и напишем, когда будет готово.</p><button class="pre" data-go="form">Всё равно хочу ${esc((C(p)?C(p).n.toLowerCase()+" ":"")+S.size)} — предзаказ</button></div>`})():""}
   ${p.chart?`<details><summary>Таблица размеров, см</summary><table><tr><th></th>${p.sizes.map(s=>`<th>${s}</th>`).join("")}</tr>${Object.entries(p.chart).map(([k,v])=>`<tr><td>${esc(k)}</td>${v.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></details>`:""}
   <div class="label">Количество</div><div class="qty"><button class="chip" data-q="-1" aria-label="Меньше">−</button><span>${S.qty}</span><button class="chip" data-q="1" aria-label="Больше">+</button></div>
-  ${p.detail&&(!C(p)||C(p)===p.colors[0])?`<img src="${p.detail}" alt="${esc(p.name)}, детали" style="width:100%;border-radius:18px;margin-top:20px;display:block">`:""}<div class="specs"><div class="spec"><span class="mute">Наличие</span><span>${when(p)}</span></div>${[...p.specs,["Ваш логотип","Нанесём любой логотип по заказу: +200 000 ₫ за размещение или индивидуальный расчёт от 150 000 ₫ — зависит от запроса"]].map(s=>`<div class="spec"><span class="mute">${esc(s[0])}</span><span>${esc(s[1])}</span></div>`).join("")}</div></div></div></div>`;
-  setBar(`${p.price?`<span class="price">${money(p.price*S.qty)}</span>`:""}<button class="cta" data-go="form">${p.stock?"Заказать":"Оставить заявку"}</button>`);
+  ${p.detail&&(!C(p)||C(p)===p.colors[0])?`<img src="${p.detail}" alt="${esc(p.name)}, детали" style="width:100%;border-radius:18px;margin-top:20px;display:block">`:""}<div class="specs"><div class="spec"><span class="mute">Наличие</span><span>${isPre(p)?"Этого варианта нет в наличии — предзаказ на следующую партию":when(p)}</span></div>${[...p.specs,["Ваш логотип","Нанесём любой логотип по заказу: +200 000 ₫ за размещение или индивидуальный расчёт от 150 000 ₫ — зависит от запроса"]].map(s=>`<div class="spec"><span class="mute">${esc(s[0])}</span><span>${esc(s[1])}</span></div>`).join("")}</div></div></div></div>`;
+  setBar(`${p.price?`<span class="price">${money(p.price*S.qty)}</span>`:""}<button class="cta" data-go="form">${isPre(p)?"Оформить предзаказ":p.stock?"Заказать":"Оставить заявку"}</button>`);
   const rail=document.getElementById("rail");
   rail.addEventListener("scroll",()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth);document.querySelectorAll("[data-dot]").forEach((d,j)=>d.classList.toggle("on",i===j))},{passive:true});
  } else if(S.view==="form"){
-  app.innerHTML=`<div class="view form"><button class="back" data-go="item">← Назад</button><h2>${p.stock?"Заказ":"Заявка на предзаказ"}</h2>
-  <p class="mute">${esc(p.name)}${C(p)?" · "+esc(C(p).n):""} · ${S.size} · ${S.qty} шт.</p>
+  app.innerHTML=`<div class="view form"><button class="back" data-go="item">← Назад</button><h2>${p.stock&&!isPre(p)?"Заказ":"Заявка на предзаказ"}</h2>
+  <p class="mute">${esc(p.name)}${C(p)?" · "+esc(C(p).n):""} · ${S.size} · ${S.qty} шт.${isPre(p)?" · предзаказ":""}</p>
   <div class="label">Имя</div><input id="name" autocomplete="name" placeholder="Анна"><div class="err" id="e2"></div>
   <div class="label">Телеграм или телефон</div><input id="contact" placeholder="@anna"><div class="err" id="e3"></div>
   <div class="label">Получение</div><div class="chips">${["Самовывоз","Доставка"].map(o=>`<button class="chip ${S.get===o?"on":""}" data-get="${o}">${o}</button>`).join("")}</div>
@@ -159,7 +162,7 @@ function render(top=true){
   <div class="label">Комментарий</div><textarea id="comment" placeholder="Нужна к 20 декабря"></textarea></div>`;
   restore();setBar(`<button class="cta" data-send>Далее</button>`);
  } else if(S.view==="ok"){
-  app.innerHTML=`<div class="view done"><img src="img/bullet.svg" alt=""><h2>Заказ принят</h2><p class="mute">Номер заказа <b style="color:var(--ink)">${esc(S.id)}</b>. Мы напишем вам в ближайшее время: ${esc(S.data.contact)}. Вопросы: <a href="https://t.me/Bullet_muine" target="_blank" style="color:var(--ink)">@Bullet_muine</a>.</p>${S.data.tgid?"":`<a class="cta" style="display:block;text-align:center;text-decoration:none;margin:16px 0" href="https://t.me/BulletMuine_bot?start=${encodeURIComponent(S.id)}" target="_blank">Получать ответы в Телеграме</a><p class="mute">Нажмите и затем «Start» в боте — так мы быстрее свяжемся по заказу.</p>`}<button class="back" data-go="list">← В магазин</button></div>`;
+  app.innerHTML=`<div class="view done"><img src="img/bullet.svg" alt=""><h2>${S.pre?"Предзаказ принят":"Заказ принят"}</h2><p class="mute">Номер заказа <b style="color:var(--ink)">${esc(S.id)}</b>. ${S.pre?"Сошьём в следующей партии и напишем, когда будет готово:":"Мы напишем вам в ближайшее время:"} ${esc(S.data.contact)}. Вопросы: <a href="https://t.me/Bullet_muine" target="_blank" style="color:var(--ink)">@Bullet_muine</a>.</p>${S.data.tgid?"":`<a class="cta" style="display:block;text-align:center;text-decoration:none;margin:16px 0" href="https://t.me/BulletMuine_bot?start=${encodeURIComponent(S.id)}" target="_blank">Получать ответы в Телеграме</a><p class="mute">Нажмите и затем «Start» в боте — так мы быстрее свяжемся по заказу.</p>`}<button class="back" data-go="list">← В магазин</button></div>`;
   setBar("");
  } else {
   app.innerHTML=`<div class="view done"><img src="img/bullet.svg" alt=""><h2>Проверьте заказ</h2>
@@ -174,6 +177,7 @@ document.addEventListener("click",e=>{
  if(e.target.closest("[data-cc]")){const [pid,cid]=e.target.closest("[data-cc]").dataset.cc.split("|");S.cc[pid]=cid;const y=scrollY;render(false);scrollTo(0,y);return}
  if(d.id){S.p=products.find(x=>x.id===d.id);S.view="item";S.color=S.cc[d.id]||null;S.size=null;S.qty=1;render();return}
  if(d.dot){const r=document.getElementById("rail");r.scrollTo({left:r.clientWidth*+d.dot,behavior:"smooth"});return}
+ if(d.alt){const [cid,sz]=d.alt.split("|");S.color=cid;S.cc[S.p.id]=cid;S.size=sz;render(false);const r=document.getElementById("rail");if(r)r.scrollIntoView({block:"start"});return}
  if(d.color){S.color=d.color;if(!szs(S.p).includes(S.size))S.size=null;render(false);return}
  if(d.size){S.size=d.size;render(false);return}
  if(d.q){S.qty=Math.max(1,Math.min(20,S.qty+ +d.q));render(false);return}
@@ -189,9 +193,9 @@ document.addEventListener("click",e=>{
   if(S.get==="Доставка"&&!a){err("e4","Укажите адрес");ok=false}
   if(!ok)return;
   const p=S.p;
-  S.text=`Заказ Bullet (${st(p).toLowerCase()})\n${p.name}, ${p.sub.toLowerCase()}${C(p)?`\nЦвет: ${C(p).n}`:""}\nРазмер: ${S.size}, ${S.qty} шт.${p.price?`\nСумма: ${money(p.price*S.qty)}`:""}\nИмя: ${n}\nКонтакт: ${c}\nПолучение: ${S.get}${S.get==="Доставка"?`, ${a}`:""}\nОплата: ${S.pay}${val("comment")?`\nКомментарий: ${val("comment")}`:""}`;
+  S.pre=isPre(p);S.text=`${S.pre?"ПРЕДЗАКАЗ":"Заказ"} Bullet (${S.pre?"нет в наличии, шьём в следующей партии":st(p).toLowerCase()})\n${p.name}, ${p.sub.toLowerCase()}${C(p)?`\nЦвет: ${C(p).n}`:""}\nРазмер: ${S.size}, ${S.qty} шт.${p.price?`\nСумма: ${money(p.price*S.qty)}`:""}\nИмя: ${n}\nКонтакт: ${c}\nПолучение: ${S.get}${S.get==="Доставка"?`, ${a}`:""}\nОплата: ${S.pay}${val("comment")?`\nКомментарий: ${val("comment")}`:""}`;
   let tgu=null;try{tgu=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user}catch(e){}
-  S.data={tgid:tgu&&tgu.id?String(tgu.id):"",key:skey(p,S.size)||"",item:p.name+", "+p.sub.toLowerCase()+(C(p)?", "+C(p).n.toLowerCase():""),size:S.size,qty:S.qty,sum:p.price?money(p.price*S.qty):"",name:n,contact:c,get:S.get,address:S.get==="Доставка"?a:"",pay:S.pay,comment:val("comment")};
+  S.data={tgid:tgu&&tgu.id?String(tgu.id):"",key:skey(p,S.size)||"",item:p.name+", "+p.sub.toLowerCase()+(C(p)?", "+C(p).n.toLowerCase():""),size:S.size,qty:S.qty,sum:p.price?money(p.price*S.qty):"",name:n,contact:c,get:S.get,address:S.get==="Доставка"?a:"",pay:S.pay,comment:((S.pre?"ПРЕДЗАКАЗ. ":"")+val("comment")).trim()};
   keep();S.view="done";render();return}
  if("submit" in d){if(S.busy)return;S.busy=true;b.textContent="Отправляем…";
   const fail=()=>{S.busy=false;b.textContent="Отправить заказ";const c=document.getElementById("cp");if(c)c.textContent="Не получилось отправить. Проверьте интернет и попробуйте ещё раз."};
