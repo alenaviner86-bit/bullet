@@ -93,12 +93,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;color:v
 const API="https://script.google.com/macros/s/AKfycbyqqptRLScEJrUY0gwKHQD-bIkp5jHkHbdDNV1ZJknbB70nfQK5HhsWV7JoTVSKfuGd/exec";
 const products=[{
  id:"muinyovochka",name:"Муйнёвочка 2027",sub:"Футболка унисекс · новогодний дроп",price:600000,stock:false,pre:true,drop:true,
- tag:"Новогодний дроп · лимитка",whenT:"Лимитированный тираж к Новому году. После заказа напишем и договоримся о сроке",
- desc:"Лимитка к Новому 2027 году — году Огненной козы. На спине модная коза в очках над надписью «Муйнёвочка 2027», на груди летящая пуля Bullet. Принт чёрный на розовом. Плотный хлопок, унисекс, свободный крой. Тираж ограничен.",
+ tag:"Эксклюзив · только к НГ 2027",whenT:"Шьём под заказ, будет готово к Новому году",
+ desc:"Эксклюзив только под Новый 2027 год — год Огненной козы. Больше такую не выпустим. На спине модная коза в очках над надписью «Муйнёвочка 2027», на груди летящая пуля Bullet. Принт чёрный на розовом. Плотный хлопок, унисекс, свободный крой. Лимитированная серия: шьём под заказ и успеваем к Новому году.",
  photos:["img/shop/muinyovochka/pink/back.jpg?v=1","img/shop/muinyovochka/pink/front.jpg?v=1"],
  colors:[{id:"pink",n:"Розовый",hex:"#f2a7c3",sizes:["XL","2XL"],gallery:["img/shop/muinyovochka/pink/back.jpg?v=1","img/shop/muinyovochka/pink/front.jpg?v=1","img/shop/muinyovochka/pink/pair.jpg?v=1"]}],
  look:"img/shop/muinyovochka/pink/pair.jpg?v=1",lookFit:"contain",lookT:"Новогодний дроп",lookS:"Перед и спина",
- specs:[["Модель","Футболка унисекс, свободный крой"],["Принт","Спина: коза и «Муйнёвочка 2027», грудь: пуля Bullet"],["Тираж","Лимитированный, к Новому году"]]
+ specs:[["Модель","Футболка унисекс, свободный крой"],["Принт","Спина: коза и «Муйнёвочка 2027», грудь: пуля Bullet"],["Серия","Эксклюзив, только под Новый 2027 год"]]
 },{
  id:"durdom",name:"Муйне элитный дурдом",sub:"Футболка унисекс",price:600000,stock:true,
  desc:"Плотный хлопок 250 г/м²: держит форму, не просвечивает. Надпись на спине, летящая пуля на груди. Унисекс, свободный крой. Тираж ограничен.",
@@ -142,7 +142,7 @@ function render(top=true){
  const p=S.p;
  if(S.view==="list"){
   app.innerHTML=`<div class="view"><section class="hero"><h1>Bullet<br>Mui Ne</h1><img class="fly" src="img/bullet.svg" alt=""><p class="slogan">Бьёт точно в стиль.</p><p>Что-то ждёт вас в наличии, что-то шьём под заказ — с нашим принтом или с вашим.</p></section>
-  <div class="sec"><h2>Новогодний дроп</h2><span class="mute">лимитированный тираж</span></div>
+  <div class="sec"><h2>Новогодний дроп</h2><span class="mute">эксклюзив, только к НГ 2027</span></div>
   <div class="grid">${cardsH(products.filter(x=>x.drop))}</div>
   <div class="sec"><h2>Дроп №1</h2><span class="mute">${products.filter(x=>!x.drop).length} модели</span></div>
   <div class="grid">${cardsH(products.filter(x=>!x.drop))}
