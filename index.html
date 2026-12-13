@@ -92,6 +92,14 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;color:v
 {
 const API="https://script.google.com/macros/s/AKfycbyqqptRLScEJrUY0gwKHQD-bIkp5jHkHbdDNV1ZJknbB70nfQK5HhsWV7JoTVSKfuGd/exec";
 const products=[{
+ id:"muinyovochka",name:"Муйнёвочка 2027",sub:"Футболка унисекс · новогодний дроп",price:600000,stock:false,pre:true,drop:true,
+ tag:"Новогодний дроп · предзаказ",whenT:"Предзаказ: шьём, когда наберётся 10 футболок, и сразу напишем",
+ desc:"Лимитка к Новому 2027 году — году Огненной козы. На спине модная коза в очках над надписью «Муйнёвочка 2027», на груди летящая пуля Bullet. Принт чёрный на розовом. Плотный хлопок, унисекс, свободный крой. Это предзаказ: шьём партию, когда наберётся 10 футболок, и сразу напишем вам.",
+ photos:["img/shop/muinyovochka/pink/back.jpg?v=1","img/shop/muinyovochka/pink/front.jpg?v=1"],
+ colors:[{id:"pink",n:"Розовый",hex:"#f2a7c3",sizes:["XL","2XL"],gallery:["img/shop/muinyovochka/pink/back.jpg?v=1","img/shop/muinyovochka/pink/front.jpg?v=1","img/shop/muinyovochka/pink/pair.jpg?v=1"]}],
+ look:"img/shop/muinyovochka/pink/pair.jpg?v=1",lookFit:"contain",lookT:"Новогодний дроп",lookS:"Перед и спина",
+ specs:[["Модель","Футболка унисекс, свободный крой"],["Принт","Спина: коза и «Муйнёвочка 2027», грудь: пуля Bullet"],["Срок","Предзаказ, партия от 10 футболок"]]
+},{
  id:"durdom",name:"Муйне элитный дурдом",sub:"Футболка унисекс",price:600000,stock:true,
  desc:"Плотный хлопок 250 г/м²: держит форму, не просвечивает. Надпись на спине, летящая пуля на груди. Унисекс, свободный крой. Тираж ограничен.",
  photos:["img/shop/durdom/black/h_back.jpg?v=4","img/shop/durdom/black/h_front.jpg?v=4"],colors:[{id:"black",n:"Чёрный",hex:"#1c1c1c",sizes:["XL","2XL"],gallery:["img/shop/durdom/black/m_pair.jpg?v=4","img/shop/durdom/black/m_back.jpg?v=4","img/shop/durdom/black/m_front.jpg?v=4","img/shop/durdom/black/h_back.jpg?v=4","img/shop/durdom/black/h_front.jpg?v=4","img/shop/durdom/black/h_pair.jpg?v=4"]},{id:"pink",n:"Розовый",hex:"#e8bec4",sizes:["XL","2XL"],gallery:["img/shop/durdom/pink/m_pair.jpg?v=4","img/shop/durdom/pink/m_back.jpg?v=4","img/shop/durdom/pink/m_front.jpg?v=4","img/shop/durdom/pink/h_back.jpg?v=4","img/shop/durdom/pink/h_front.jpg?v=4","img/shop/durdom/pink/h_pair.jpg?v=4"]},{id:"sage",n:"Шалфей",hex:"#86a76f",sizes:["XL"],gallery:["img/shop/durdom/sage/m_pair.jpg?v=4","img/shop/durdom/sage/m_back.jpg?v=4","img/shop/durdom/sage/m_front.jpg?v=4","img/shop/durdom/sage/h_back.jpg?v=4","img/shop/durdom/sage/h_front.jpg?v=4","img/shop/durdom/sage/h_pair.jpg?v=4"]},{id:"grey",n:"Серый",hex:"#8f857a",sizes:["XL"],gallery:["img/shop/durdom/grey/m_pair.jpg?v=4","img/shop/durdom/grey/m_back.jpg?v=4","img/shop/durdom/grey/m_front.jpg?v=4","img/shop/durdom/grey/h_back.jpg?v=4","img/shop/durdom/grey/h_front.jpg?v=4","img/shop/durdom/grey/h_pair.jpg?v=4"]}],look:"img/collage.jpg",detail:"img/detail.jpg",
@@ -122,9 +130,10 @@ let STOCK={};const skey=(p,sz)=>C(p)?p.id+"|"+C(p).id+"|"+sz:null;const left=(p,
 try{fetch(API+"?stock=1").then(r=>r.json()).then(j=>{STOCK=j||{};if(S.view==="item")render(false)}).catch(()=>{})}catch(e){}
 const isPre=p=>!!(S.size&&left(p,S.size)===0);
 const alts=p=>{if(!p.colors||!C(p))return[];const o=[];p.colors.forEach(c=>{if(c.id===C(p).id)return;c.sizes.forEach(s=>{const l=STOCK[p.id+"|"+c.id+"|"+s];if(l>0)o.push({c,s,l})})});return o.sort((a,b)=>(b.s===S.size)-(a.s===S.size))};
-const st=p=>p.stock?"В наличии":p.pre?"Под заказ · ~2 недели":(p.colors&&p.price===600000?"Предзаказ · к 21 декабря":"Sold out · предзаказ");
-const when=p=>p.stock?"Можно забрать сразу":p.pre?"Шьём под заказ, около 2 недель":(p.colors&&p.price===600000?"Партия будет 21 декабря — остаток по размерам смотрите выше":"Sold out — доступен предзаказ, оставляйте заявку");
+const st=p=>p.tag?p.tag:p.stock?"В наличии":p.pre?"Под заказ · ~2 недели":(p.colors&&p.price===600000?"Предзаказ · к 21 декабря":"Sold out · предзаказ");
+const when=p=>p.whenT?p.whenT:p.stock?"Можно забрать сразу":p.pre?"Шьём под заказ, около 2 недель":(p.colors&&p.price===600000?"Партия будет 21 декабря — остаток по размерам смотрите выше":"Sold out — доступен предзаказ, оставляйте заявку");
 const money=p=>p?p.toLocaleString("ru-RU")+"":"Цена уточняется";
+const cardsH=list=>list.map(x=>`<button class="card" data-id="${x.id}"><div class="ph"><div class="f3"><img src="${cardPh(x)[0]}" alt="${esc(x.name)}, спина"><img class="fb" src="${cardPh(x)[1]}" alt="${esc(x.name)}, перед"></div><span class="tag">${st(x)}</span></div><div class="meta"><div><b>${esc(x.name)}</b><span class="mute">${esc(x.sub)}</span></div><span class="price">${money(x.price)}</span></div>${x.colors?`<div class="sw">${x.colors.map(c=>`<span role="button" tabindex="0" aria-label="${esc(c.n)}" title="${esc(c.n)}" data-cc="${x.id}|${c.id}" class="${CC(x).id===c.id?"on":""}" style="background:${c.hex}"></span>`).join("")}<span class="mute swn">${esc(CC(x).n)}</span></div>`:""}</button>${lookPh(x)?`<button class="card lk" data-id="${x.id}"><div class="ph"><img src="${lookPh(x)}" alt="${esc(x.name)}, ещё фото" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${x.lookFit||"cover"};background:#efe9e2"></div><div class="meta"><div><b>${esc(x.lookT||"Как сидит")}</b><span class="mute">${esc(x.lookS||"Оверсайз на ней и на нём")}</span></div><span class="mute">Смотреть →</span></div></button>`:""}`).join("");
 const setBar=h=>{bar.hidden=!h;barIn.innerHTML=h||""};
 const keep=()=>{["name","contact","address","comment"].forEach(k=>{const el=document.getElementById(k);if(el)S.f[k]=el.value})};
 const restore=()=>{["name","contact","address","comment"].forEach(k=>{const el=document.getElementById(k);if(el&&S.f[k])el.value=S.f[k]})};
@@ -133,8 +142,10 @@ function render(top=true){
  const p=S.p;
  if(S.view==="list"){
   app.innerHTML=`<div class="view"><section class="hero"><h1>Bullet<br>Mui Ne</h1><img class="fly" src="img/bullet.svg" alt=""><p class="slogan">Бьёт точно в стиль.</p><p>Что-то ждёт вас в наличии, что-то шьём под заказ — с нашим принтом или с вашим.</p></section>
-  <div class="sec"><h2>Дроп №1</h2><span class="mute">${products.length} модели</span></div>
-  <div class="grid">${products.map(x=>`<button class="card" data-id="${x.id}"><div class="ph"><div class="f3"><img src="${cardPh(x)[0]}" alt="${esc(x.name)}, спина"><img class="fb" src="${cardPh(x)[1]}" alt="${esc(x.name)}, перед"></div><span class="tag">${st(x)}</span></div><div class="meta"><div><b>${esc(x.name)}</b><span class="mute">${esc(x.sub)}</span></div><span class="price">${money(x.price)}</span></div>${x.colors?`<div class="sw">${x.colors.map(c=>`<span role="button" tabindex="0" aria-label="${esc(c.n)}" title="${esc(c.n)}" data-cc="${x.id}|${c.id}" class="${CC(x).id===c.id?"on":""}" style="background:${c.hex}"></span>`).join("")}<span class="mute swn">${esc(CC(x).n)}</span></div>`:""}</button>${lookPh(x)?`<button class="card lk" data-id="${x.id}"><div class="ph"><img src="${lookPh(x)}" alt="${esc(x.name)}, ещё фото" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${x.lookFit||"cover"};background:#efe9e2"></div><div class="meta"><div><b>${esc(x.lookT||"Как сидит")}</b><span class="mute">${esc(x.lookS||"Оверсайз на ней и на нём")}</span></div><span class="mute">Смотреть →</span></div></button>`:""}`).join("")}
+  <div class="sec"><h2>Новогодний дроп</h2><span class="mute">предзаказ, партия от 10 футболок</span></div>
+  <div class="grid">${cardsH(products.filter(x=>x.drop))}</div>
+  <div class="sec"><h2>Дроп №1</h2><span class="mute">${products.filter(x=>!x.drop).length} модели</span></div>
+  <div class="grid">${cardsH(products.filter(x=>!x.drop))}
   <div class="soon"><b>Скоро в Bullet:</b> кайт-платье Kite Girl.</div></div></div>`;
   setBar("");
  } else if(S.view==="item"){
@@ -148,7 +159,7 @@ function render(top=true){
   ${p.chart?`<details><summary>Таблица размеров, см</summary><table><tr><th></th>${p.sizes.map(s=>`<th>${s}</th>`).join("")}</tr>${Object.entries(p.chart).map(([k,v])=>`<tr><td>${esc(k)}</td>${v.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></details>`:""}
   <div class="label">Количество</div><div class="qty"><button class="chip" data-q="-1" aria-label="Меньше">−</button><span>${S.qty}</span><button class="chip" data-q="1" aria-label="Больше">+</button></div>
   ${p.detail&&(!C(p)||C(p)===p.colors[0])?`<img src="${p.detail}" alt="${esc(p.name)}, детали" style="width:100%;border-radius:18px;margin-top:20px;display:block">`:""}<div class="specs"><div class="spec"><span class="mute">Наличие</span><span>${isPre(p)?"Этого варианта нет в наличии — предзаказ на следующую партию":when(p)}</span></div>${[...p.specs.filter(x=>!(isPre(p)&&x[0]==="Наличие")),["Ваш логотип","Нанесём любой логотип по заказу: +200 000 за размещение или индивидуальный расчёт от 150 000 — зависит от запроса"]].map(s=>`<div class="spec"><span class="mute">${esc(s[0])}</span><span>${esc(s[1])}</span></div>`).join("")}</div></div></div></div>`;
-  setBar(`${p.price?`<span class="price">${money(p.price*S.qty)}</span>`:""}<button class="cta" data-go="form">${isPre(p)?"Оформить предзаказ":p.stock?"Заказать":"Оставить заявку"}</button>`);
+  setBar(`${p.price?`<span class="price">${money(p.price*S.qty)}</span>`:""}<button class="cta" data-go="form">${isPre(p)||p.drop?"Оформить предзаказ":p.stock?"Заказать":"Оставить заявку"}</button>`);
   const rail=document.getElementById("rail");
   rail.addEventListener("scroll",()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth);document.querySelectorAll("[data-dot]").forEach((d,j)=>d.classList.toggle("on",i===j))},{passive:true});
  } else if(S.view==="form"){
@@ -193,7 +204,7 @@ document.addEventListener("click",e=>{
   if(S.get==="Доставка"&&!a){err("e4","Укажите адрес");ok=false}
   if(!ok)return;
   const p=S.p;
-  S.pre=isPre(p);S.text=`${S.pre?"ПРЕДЗАКАЗ":"Заказ"} Bullet (${S.pre?"нет в наличии, шьём в следующей партии":st(p).toLowerCase()})\n${p.name}, ${p.sub.toLowerCase()}${C(p)?`\nЦвет: ${C(p).n}`:""}\nРазмер: ${S.size}, ${S.qty} шт.${p.price?`\nСумма: ${money(p.price*S.qty)}`:""}\nИмя: ${n}\nКонтакт: ${c}\nПолучение: ${S.get}${S.get==="Доставка"?`, ${a}`:""}\nОплата: ${S.pay}${val("comment")?`\nКомментарий: ${val("comment")}`:""}`;
+  S.pre=isPre(p)||!!p.drop;S.text=`${S.pre?"ПРЕДЗАКАЗ":"Заказ"} Bullet (${S.pre?"нет в наличии, шьём в следующей партии":st(p).toLowerCase()})\n${p.name}, ${p.sub.toLowerCase()}${C(p)?`\nЦвет: ${C(p).n}`:""}\nРазмер: ${S.size}, ${S.qty} шт.${p.price?`\nСумма: ${money(p.price*S.qty)}`:""}\nИмя: ${n}\nКонтакт: ${c}\nПолучение: ${S.get}${S.get==="Доставка"?`, ${a}`:""}\nОплата: ${S.pay}${val("comment")?`\nКомментарий: ${val("comment")}`:""}`;
   let tgu=null;try{tgu=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user}catch(e){}
   S.data={tgid:tgu&&tgu.id?String(tgu.id):"",key:skey(p,S.size)||"",item:p.name+", "+p.sub.toLowerCase()+(C(p)?", "+C(p).n.toLowerCase():""),size:S.size,qty:S.qty,sum:p.price?money(p.price*S.qty):"",name:n,contact:c,get:S.get,address:S.get==="Доставка"?a:"",pay:S.pay,comment:((S.pre?"ПРЕДЗАКАЗ. ":"")+val("comment")).trim()};
   keep();S.view="done";render();return}
