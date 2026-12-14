@@ -93,8 +93,8 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;color:v
 const API="https://script.google.com/macros/s/AKfycbyqqptRLScEJrUY0gwKHQD-bIkp5jHkHbdDNV1ZJknbB70nfQK5HhsWV7JoTVSKfuGd/exec";
 const products=[{
  id:"muinyovochka27",name:"Муйнёвочка 27",sub:"Футболка унисекс · новогодний дроп",price:500000,stock:false,pre:true,drop:true,
- tag:"Лимитка НГ 2027 · успейте",whenT:"Предзаказ: шьём под заказ к Новому году",
- desc:"Успейте до Нового года! Лимитированная версия только под Новый 2027 год — год Огненной козы, таких футболок будет очень мало, и больше мы их не выпустим. На груди тонкая линия пляжа Муйне с кайтерами и летящая пуля Bullet, на спине модная коза в очках над надписью «Муйнёвочка 27». Принт чёрный. Два цвета: нежно-розовый и серо-мятный. Плотный хлопок, унисекс, свободный крой. Шьём по предзаказу.",
+ tag:"Лимитка НГ 2027 · успейте",whenT:"Предзаказ: заказы принимаем до 20 декабря, шьём под заказ к Новому году",
+ desc:"Успейте до Нового года! Заказы принимаем до 20 декабря. Лимитированная версия только под Новый 2027 год — год Огненной козы, таких футболок будет очень мало, и больше мы их не выпустим. На груди тонкая линия пляжа Муйне с кайтерами и летящая пуля Bullet, на спине модная коза в очках над надписью «Муйнёвочка 27». Принт чёрный. Два цвета: нежно-розовый и серо-мятный. Плотный хлопок, унисекс, свободный крой. Шьём по предзаказу.",
  photos:["img/shop/muinyovochka27/pink/back.jpg?v=2","img/shop/muinyovochka27/pink/front.jpg?v=2"],
  colors:[{id:"pink",n:"Нежно-розовый",hex:"#f2bfd8",sizes:["XL","2XL"],gallery:["img/shop/muinyovochka27/pink/back.jpg?v=2","img/shop/muinyovochka27/pink/front.jpg?v=2","img/shop/muinyovochka27/pink/detail.jpg?v=2","img/shop/muinyovochka27/pink/people.jpg?v=2"]},{id:"mint",n:"Серо-мятный",hex:"#93dcc2",sizes:["XL","2XL"],gallery:["img/shop/muinyovochka27/mint/back.jpg?v=2","img/shop/muinyovochka27/mint/front.jpg?v=2","img/shop/muinyovochka27/mint/detail.jpg?v=2","img/shop/muinyovochka27/mint/people.jpg?v=2"]}],
  look:"img/shop/muinyovochka27/pink/people.jpg?v=2",lookT:"Как сидит",lookS:"Оверсайз на ней и на нём",
@@ -142,7 +142,7 @@ function render(top=true){
  const p=S.p;
  if(S.view==="list"){
   app.innerHTML=`<div class="view"><section class="hero"><h1>Bullet<br>Mui Ne</h1><img class="fly" src="img/bullet.svg" alt=""><p class="slogan">Бьёт точно в стиль.</p><p>Что-то ждёт вас в наличии, что-то шьём под заказ — с нашим принтом или с вашим.</p></section>
-  <div class="sec"><h2>Новогодний дроп</h2><span class="mute">лимитка, успейте до Нового года</span></div>
+  <div class="sec"><h2>Новогодний дроп</h2><span class="mute">лимитка, заказы до 20 декабря</span></div>
   <div class="grid">${cardsH(products.filter(x=>x.drop))}</div>
   <div class="sec"><h2>Дроп №1</h2><span class="mute">${products.filter(x=>!x.drop).length} модели</span></div>
   <div class="grid">${cardsH(products.filter(x=>!x.drop))}
