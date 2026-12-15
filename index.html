@@ -83,9 +83,9 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;color:v
 </head>
 <body>
 <div class="wrap">
-<header><button class="logo" data-go="list" aria-label="Bullet, на главную"><img src="img/bullet.svg" alt="">BULLET</button><span class="pill"><i></i>Mui Ne</span></header>
+<header><button class="logo" data-go="list" aria-label="Bullet, на главную"><img src="img/bullet.svg" alt="">BULLET</button></header>
 <main id="app"></main>
-<footer><span>Bullet · Муйне</span><span>Вопросы и связь: <a href="https://t.me/Bullet_muine" target="_blank" style="color:var(--ink)">@Bullet_muine</a></span></footer>
+<footer><span>Bullet</span><span>Вопросы и связь: <a href="https://t.me/Bullet_muine" target="_blank" style="color:var(--ink)">@Bullet_muine</a></span></footer>
 </div>
 <div class="bar" id="bar" hidden><div class="in" id="barIn"></div></div>
 <script>
@@ -98,7 +98,7 @@ const products=[{
  photos:["img/shop/muinyovochka27/pink/back.jpg?v=2","img/shop/muinyovochka27/pink/front.jpg?v=2"],
  colors:[{id:"pink",n:"Нежно-розовый",hex:"#f2bfd8",sizes:["XL","2XL"],gallery:["img/shop/muinyovochka27/pink/back.jpg?v=2","img/shop/muinyovochka27/pink/front.jpg?v=2","img/shop/muinyovochka27/pink/detail.jpg?v=2","img/shop/muinyovochka27/pink/people.jpg?v=2"]},{id:"mint",n:"Серо-мятный",hex:"#93dcc2",sizes:["XL","2XL"],gallery:["img/shop/muinyovochka27/mint/back.jpg?v=2","img/shop/muinyovochka27/mint/front.jpg?v=2","img/shop/muinyovochka27/mint/detail.jpg?v=2","img/shop/muinyovochka27/mint/people.jpg?v=2"]}],
  look:"img/shop/muinyovochka27/pink/people.jpg?v=2",lookT:"Как сидит",lookS:"Оверсайз на ней и на нём",
- specs:[["Модель","Футболка унисекс, свободный крой"],["Принт","Грудь: пляж Муйне с кайтерами и пуля, спина: коза и «Муйнёвочка 27»"],["Серия","Лимитированная, очень мало штук, только под Новый 2027 год"],["Как заказать","Здесь на сайте, в боте @BulletMuine_bot или в нашем Телеграм-канале Bullet Муйне (t.me/bulletmuine)"]]
+ specs:[["Модель","Футболка унисекс, свободный крой"],["Принт","Грудь: пляж Муйне с кайтерами и пуля, спина: коза и «Муйнёвочка 27»"],["Серия","Лимитированная, очень мало штук, только под Новый 2027 год"],["Как заказать","Здесь на сайте, в боте @BulletMuine_bot или в нашем Телеграм-канале Bullet (t.me/bulletmuine)"]]
 },{
  id:"durdom",name:"Муйне элитный дурдом",sub:"Футболка унисекс",price:600000,stock:true,
  desc:"Плотный хлопок 250 г/м²: держит форму, не просвечивает. Надпись на спине, летящая пуля на груди. Унисекс, свободный крой. Тираж ограничен.",
@@ -141,7 +141,7 @@ function render(top=true){
  if(top)window.scrollTo(0,0);
  const p=S.p;
  if(S.view==="list"){
-  app.innerHTML=`<div class="view"><section class="hero"><h1>Bullet<br>Mui Ne</h1><img class="fly" src="img/bullet.svg" alt=""><p class="slogan">Бьёт точно в стиль.</p><p>Что-то ждёт вас в наличии, что-то шьём под заказ — с нашим принтом или с вашим.</p></section>
+  app.innerHTML=`<div class="view"><section class="hero"><h1>Bullet</h1><img class="fly" src="img/bullet.svg" alt=""><p class="slogan">Бьёт точно в стиль.</p><p>Что-то ждёт вас в наличии, что-то шьём под заказ — с нашим принтом или с вашим.</p></section>
   <div class="sec"><h2>Новогодний дроп</h2><span class="mute">лимитка, заказы до 20 декабря</span></div>
   <div class="grid">${cardsH(products.filter(x=>x.drop))}</div>
   <div class="sec"><h2>Дроп №1</h2><span class="mute">${products.filter(x=>!x.drop).length} модели</span></div>
